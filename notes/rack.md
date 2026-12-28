@@ -10,15 +10,23 @@ I count rack units from the bottom. The drawing follows the front of the rack an
 
 | Position | Equipment | What the front panel gives me |
 | --- | --- | --- |
-| U8 | GL.iNet Beryl AX (GL-MT3000) | The recessed mount faces the connectors forward. I can reach power, both Ethernet sockets and USB without removing the router. |
+| U8 | GL.iNet Beryl AX (GL-MT3000) | Power, two Ethernet sockets and USB. |
 | U7 | Eight-position RJ45 patch panel | A row of individual couplers keeps the longer cable runs behind the panel. |
-| U6 | UGREEN eight-port Ethernet switch | The sockets and link lights face forward, directly below the patch panel. |
-| U5 | HP Elite Mini 800 G9 | The horizontal mount leaves the front vents and USB ports accessible. |
+| U6 | UGREEN 35372EU (8 ports) | Eight Ethernet sockets and link indicators. |
+| U5 | HP Elite Mini 800 G9 | Front intake, audio and USB ports. |
 | U4–U1, left | TP-Link Deco S7 | The cylindrical Wi-Fi unit stands upright with its top grille exposed. |
 | U4–U1, right | UGREEN DXP2800 | Both drive trays face forward. The NAS can stay on the shelf when a tray needs attention. |
 | Beside the rack | Eaton 5E 1600 G2 | The power button, indicator and USB connection are accessible from the front. |
 
-The frame has two top handles, a perforated lid, dark transparent sides and a slotted bottom shelf. Short white patch leads loop across the front. The loops make individual leads easy to reach but cover some link lights and part of the mini PC. The drawing removes them so the equipment stays visible.
+The frame has two top handles, a perforated lid, dark transparent sides and a slotted bottom shelf. Short white patch leads loop across the front. The drawing removes them so the equipment stays visible.
+
+## 3D-printed mounts
+
+Three 3D-printed mounts let me fit desktop hardware into the rack. Each one exposes a different part of the device.
+
+- **Beryl AX** — The cutout frames the connector side. I can unplug a cable without reaching behind the rack.
+- **UGREEN 35372EU** — The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
+- **HP Elite Mini 800 G9** — The PC sits horizontally above the shelf. The opening leaves the front grille clear and the USB ports within reach.
 
 ## Compute
 
@@ -40,6 +48,8 @@ The NAS runs Btrfs on a two-disk RAID 1 mirror. Both members were active when I 
 The mirror can keep a copy of the data available after one disk fails. It also reproduces accidental changes. I keep backup archives and test recovery separately. [A restore that passes two checks and still contains wrong values](recovery.md).
 
 ## Power
+
+The Eaton protects the entire homelab, including the network equipment, compute host and NAS. Keeping the switch and router on battery power means the network can stay up while the machines shut down.
 
 The Eaton 5E 1600 G2 reports a rating of **1600 VA / 900 W** and a lead-acid battery. Network UPS Tools reads it over USB using the `usbhid-ups` driver. The two ratings describe apparent and real power. Neither tells me how many minutes I have during an outage.
 

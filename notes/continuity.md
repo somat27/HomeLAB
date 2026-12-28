@@ -10,7 +10,7 @@
 
 ## UPS
 
-**Documented.** The operating notes describe Network UPS Tools monitoring and a shutdown routine. Battery runtime, physical connections and shutdown under load remain unverified.
+**Documented.** The [Eaton UPS](rack.md#power) covers the entire lab. Network UPS Tools monitors it over USB. I still need to measure runtime under load and verify that the shutdown routine completes before battery power runs out.
 
 **Proposed test.** Replay power events in an isolated environment. Replace the shutdown command with a recorder.
 

@@ -1,6 +1,6 @@
 # Somat’s homelab
 
-I run my media library, personal tools and development services in a DeskPi 8U rack. Three [3D-printed mounts](notes/rack.md#3d-printed-mounts) hold the router, switch and mini PC. A Wi-Fi unit and a two-bay NAS share the bottom shelf, with the UPS beside the rack.
+I run my media library, personal tools and development services in a DeskPi RackMate T1 (8U). The router, switch and mini PC sit in [3D-printed mounts](notes/rack.md#3d-printed-mounts). The patch panel is printed too. A Wi-Fi unit and a two-bay NAS share the bottom shelf, with the UPS beside the rack.
 
 ![DeskPi 8U front view with router, patch panel, switch, mini PC, Deco and NAS. The Eaton UPS stands to the left.](assets/homelab.png)
 
@@ -12,7 +12,7 @@ I run my media library, personal tools and development services in a DeskPi 8U r
 
 | Use | Equipment | Details |
 | --- | --- | --- |
-| Rack | DeskPi 8U | Vented top, side panels, two handles and a lower shelf |
+| Rack | DeskPi RackMate T1 | 10-inch, 8U. Vented top, side panels, two handles and a lower shelf |
 | Compute | HP Elite Mini 800 G9 | Core i5-12500T, 32 GB DDR5, 1 TB NVMe |
 | Storage | UGREEN DXP2800 | Intel N100, 8 GB RAM, two mirrored 10 TB drives |
 | Networking | GL.iNet Beryl AX, UGREEN 35372EU, TP-Link Deco S7 | 8 PoE ports, 2 uplinks, 8-position patch panel and Wi-Fi |
@@ -39,11 +39,11 @@ A snapshot of what I use, based on my December 2026 inventory.
 
 ### MaGo Media
 
-![Request a film in Seerr, check European Portuguese subtitles and watch in Jellyfin. A manual refresh may be needed.](assets/media.png)
+MaGo Media is the system I run around Jellyfin. Seerr handles requests, Radarr and Sonarr manage the library, and Jellyfin serves the result. My own code handles the awkward parts, like what to do when a film arrives without Portuguese subtitles.
 
-I wanted one place to request a film, find it in the library and watch it with European Portuguese subtitles. I use Seerr and Jellyfin for the parts people interact with. My MaGo services handle catalogue browsing, reading, media alerts and subtitle processing.
+![Seerr sends requests to Radarr or Sonarr. They manage downloads and imports. Jellyfin serves the library while subtitle and statistics services work in the background.](assets/media.png)
 
-One detail I care about is what happens when a new copy becomes available. A file can be an upgrade in quality and still lose the subtitles I want. [More about the media workflow](notes/projects.md#media-and-subtitles).
+[Follow a request](notes/projects.md#from-request-to-playback) · [How the subtitle worker avoids overwriting files](notes/projects.md#portuguese-subtitles)
 
 ### Proxmox notifications
 

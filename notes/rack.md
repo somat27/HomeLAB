@@ -1,4 +1,4 @@
-# Inside the DeskPi 8U
+# Inside the DeskPi RackMate T1
 
 [Homelab](../README.md) / Hardware · December 2026
 
@@ -6,19 +6,19 @@
 
 ## From the top down
 
-I count rack units from the bottom. The drawing follows the front of the rack and leaves out cable destinations. The lower four units form one open space.
+This is a 10-inch, 8U rack. I count rack units from the bottom. The drawing follows the front of the rack and leaves out cable destinations. The lower four units form one open space.
 
 | Position | Equipment | What the front panel gives me |
 | --- | --- | --- |
 | U8 | GL.iNet Beryl AX (GL-MT3000) | Power, two Ethernet sockets and USB. |
-| U7 | Eight-position RJ45 patch panel | A row of individual couplers keeps the longer cable runs behind the panel. |
+| U7 | 3D-printed eight-position RJ45 panel | A row of individual couplers keeps the longer cable runs behind the panel. |
 | U6 | [UGREEN 35372EU](https://eu.ugreen.com/pt/products/35372eu-amz) | Eight Gigabit PoE ports and two Gigabit uplinks. The shared PoE budget is 60 W. |
 | U5 | HP Elite Mini 800 G9 | Front intake, audio and USB ports. |
 | U4–U1, left | TP-Link Deco S7 | The cylindrical Wi-Fi unit stands upright with its top grille exposed. |
 | U4–U1, right | UGREEN DXP2800 | Both drive trays face forward. The NAS can stay on the shelf when a tray needs attention. |
 | Beside the rack | Eaton 5E 1600 G2 | The power button, indicator and USB connection are accessible from the front. |
 
-The frame has two top handles, a perforated lid, dark transparent sides and a slotted bottom shelf. Short white patch leads loop across the front. The drawing removes them so the equipment stays visible.
+The frame has two top handles, a perforated lid, dark transparent sides and a slotted bottom shelf. I use the devices’ own cooling and have no additional rack fans. Short white patch leads loop across the front. The drawing removes them so the equipment stays visible.
 
 ## 3D-printed mounts
 
@@ -27,6 +27,13 @@ Three 3D-printed mounts let me fit desktop hardware into the rack. Each one expo
 - **Beryl AX** — I selected the 10-inch version with a retaining screw from [madmaxx890’s rack mount](https://www.printables.com/model/1177033-glinet-beryl-ax-6-inch-or-10-inch-rack-mount/files) (`glinet-beryl-ax-10i-rm_with_secure_screw.stl`). The cutout frames the connector side. I can unplug a cable without reaching behind the rack.
 - **UGREEN 35372EU** — [LabRax CM742 mount](https://makerworld.com/en/models/2533145-labrax-ugreen-cm742-switch-mount#profileId-2979233) is the design I considered for this switch. The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
 - **HP Elite Mini 800 G9** — The PC sits horizontally above the shelf. The opening leaves the front grille clear and the USB ports within reach.
+
+The fourth printed part is the patch panel. Its eight openings hold separate RJ45 couplers. The parts I bought match the visible layout.
+
+| Part | Specification |
+| --- | --- |
+| [deleyCON keystones](https://www.amazon.es/dp/B07NHYL6ML) | Eight shielded Cat 6A female-to-female RJ45 couplers |
+| [DIGITUS patch leads](https://www.amazon.es/dp/B0785KQBH3) | White Cat 6 S/FTP, 25 cm, pack of ten |
 
 ## Compute
 

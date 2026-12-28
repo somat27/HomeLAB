@@ -1,23 +1,50 @@
-# Working on MaGo
+# MaGo Media
 
-MaGo is where I bring together the tools I use at home. Some parts are self-hosted applications. Others are small services I maintain around them.
+[Homelab](../README.md) / Projects
 
-## Media and subtitles
+Jellyfin is where I watch films and series. MaGo Media is everything around it, from requesting a title to deciding whether a subtitle file is safe to replace.
 
-A request and a playable film are two different milestones. I check whether the request appears in the library, whether Jellyfin can play it and whether the preferred subtitle track is available.
+## From request to playback
 
-In one library review, I kept an existing copy with European Portuguese subtitles when a replacement ranked lower. That decision is easy to miss if the only measure of success is whether an import finished.
+![Library workflow with request, selection, download, import, playback, subtitles and statistics.](../assets/media.png)
 
-I’ve also checked the request flow with a manual refresh. I still need to test the whole path without intervention before I can call it fully automatic.
+1. **Request.** Seerr routes a film to Radarr or a series to Sonarr. Prowlarr manages the indexers those applications use.
+2. **Select and import.** The library manager sends a job to qBittorrent, tracks completion and imports the result. A completed download can still fail the import rules. In one review I kept a copy with European Portuguese subtitles because the proposed replacement ranked lower.
+3. **Discover.** Jellyfin scans the library. Seerr also needs to learn that the title is available. If a request looks stuck, I check the import, the library entry and the request status separately.
+4. **Play.** Jellyfin serves the file or transcodes it for the client. Jellystat collects playback statistics. The statistics service is outside the playback path.
 
-## Catalogue, reader and alerts
+The arrows describe responsibilities and handoffs. They omit network routes, storage paths and credentials.
 
-The catalogue and reader are separate tools for browsing and reading. A subtitle worker handles background processing, and a media alert service handles notifications. I use Jellystat for viewing statistics.
+## Portuguese subtitles
 
-A running container tells me that a process started. For the next check, I’d use a sample item and follow it from the catalogue to the reader, then verify that the expected notification arrives only once.
+A new video can arrive while a translation is running. Publishing the old subtitles against the replacement could leave every line out of sync. My worker checks the source again immediately before writing.
 
-## What I would build next
+![A Portuguese track takes priority. Translation is published only after the video and timecodes pass validation.](../assets/subtitles.png)
 
-I’d start with a small set of synthetic media records. One has the preferred subtitle track, one has a better video stream and one has both. A regression test should make the trade-off explicit before a change affects the library.
+### Search before translating
 
-[Back to the lab](../README.md)
+The worker checks Jellyfin and local subtitle files for a full Portuguese track. It distinguishes its own generated file from an existing track. When a search is due, it uses a verified Bazarr record to try Portuguese and then Brazilian Portuguese, refreshing the library after each attempt. Either can satisfy the check. European Portuguese is my preference, not a guarantee about every track.
+
+### Write without replacing someone else’s work
+
+- **Source.** Translation needs usable text cues. The worker can parse SRT and ASS text. It caches translation work and rejects empty or malformed results.
+- **Timing.** It renders an SRT, reads it back and compares every start and end time with the original cues. This checks timing preservation, not translation quality.
+- **Concurrent changes.** It rechecks the video’s file identity, size, modification time and library path. It also checks for a Portuguese track that arrived during translation.
+- **Publication.** It creates a separate file labelled as an automatic PT-PT translation, without overwriting an existing file, then asks Jellyfin to refresh.
+- **Retirement.** When a qualifying track becomes available, the worker removes its generated copy only if the recorded path and content digest still match a regular, non-symlink file. An edited copy stays in place.
+
+## What I verified
+
+| Evidence | Scope |
+| --- | --- |
+| Earlier film request | One request reached import and appeared in Jellyfin and Seerr after a manual library scan and sync. Automatic discovery latency remains unmeasured. |
+| Earlier playback check | Two short HLS samples used Intel Quick Sync for H.264 encoding. One segment was decoded successfully. This leaves long sessions, remote bandwidth and HDR untested. |
+| Read-only NAS review | Process names and service definitions identified the media components. I inspected the subtitle worker referenced by the service definition. I did not trigger a translation, change the library or replay a request. |
+
+## Other MaGo services
+
+Catalogue maintenance, reading, media alerts and viewing statistics have separate jobs. The catalogue code includes routines for preserving metadata and restoring watched state. I keep those tasks out of the main request diagram because they have different success criteria.
+
+## Next experiment
+
+Use a synthetic clip and a small subtitle fixture. Change the video while translation is in progress, introduce a Portuguese track in a second run, then edit a generated file before cleanup. Check that the stale translation is withheld, the new track wins and the edited file survives.

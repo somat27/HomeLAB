@@ -4,7 +4,7 @@ I run my media library, personal tools and development services in a DeskPi Rack
 
 ![DeskPi 8U front view with router, patch panel, switch, mini PC, Deco and NAS. The Eaton UPS stands to the left.](assets/homelab.png)
 
-[Hardware](#hardware) · [Services](#services) · [Projects](#projects) · [Ideas](#ideas) · [Experiments](#experiments)
+[Hardware](#hardware) · [NAS](#nas) · [Services](#services) · [Projects](#projects) · [History](#history) · [Ideas](#ideas) · [Experiments](#experiments)
 
 ## Hardware
 
@@ -19,6 +19,12 @@ I run my media library, personal tools and development services in a DeskPi Rack
 | Power | Eaton 5E 1600 G2 | 1600 VA / 900 W, battery backup for the entire lab |
 
 The mini PC gives me fast storage for guests. The NAS has room for media and backup archives. The mirror helps when a drive fails, but it also mirrors mistakes. That’s why I [test restores separately](notes/recovery.md).
+
+## NAS
+
+I use the UGREEN app on my phone and **UGOS Photos** to browse my photo library. The same NAS stores Proxmox recovery archives and runs **MaGo Media**, the services around Jellyfin.
+
+[Photos and albums](notes/nas.md#photos-from-my-phone) · [Host, VM and container backups](notes/nas.md#proxmox-backups) · [Media and metadata](notes/nas.md#mago-media)
 
 ## Services
 
@@ -53,6 +59,12 @@ I wrote an integration that forwards Proxmox events to Pulse. It stores pending 
 
 I use Pi-hole for filtering and synchronize settings across resolvers. Matching settings are only part of the job. I also want to know whether a device can keep looking up names when a resolver stops answering. [What I’ve checked so far](notes/continuity.md#dns).
 
+## History
+
+![A year in the lab, from the switch order in December 2025 to a recovery test in December 2026.](assets/history.png)
+
+[Read the build history and how I dated each milestone](notes/history.md)
+
 ## Ideas
 
 These are projects I’m considering. None of them is part of the inventory above.
@@ -60,7 +72,7 @@ These are projects I’m considering. None of them is part of the inventory abov
 - **Notification bridge** — Extract the integration into a standalone tool with a replaceable destination and a retry policy.
 - **Proxmox Backup Server** — Compare storage use and restore time against full guest archives.
 - **Paperless-ngx** — Try document search and tagging on a set of synthetic invoices.
-- **Immich** — Test a photo library with sample images and restore the albums on a fresh instance.
+- **Immich** — Compare album recovery with UGOS Photos using sample images.
 - **Home Assistant** — Explore how to surface power events without depending on an external service.
 
 ## Experiments

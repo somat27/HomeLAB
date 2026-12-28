@@ -12,7 +12,7 @@ I count rack units from the bottom. The drawing follows the front of the rack an
 | --- | --- | --- |
 | U8 | GL.iNet Beryl AX (GL-MT3000) | Power, two Ethernet sockets and USB. |
 | U7 | Eight-position RJ45 patch panel | A row of individual couplers keeps the longer cable runs behind the panel. |
-| U6 | UGREEN 35372EU (8 ports) | Eight Ethernet sockets and link indicators. |
+| U6 | [UGREEN 35372EU](https://eu.ugreen.com/pt/products/35372eu-amz) | Eight Gigabit PoE ports and two Gigabit uplinks. The shared PoE budget is 60 W. |
 | U5 | HP Elite Mini 800 G9 | Front intake, audio and USB ports. |
 | U4–U1, left | TP-Link Deco S7 | The cylindrical Wi-Fi unit stands upright with its top grille exposed. |
 | U4–U1, right | UGREEN DXP2800 | Both drive trays face forward. The NAS can stay on the shelf when a tray needs attention. |
@@ -24,8 +24,8 @@ The frame has two top handles, a perforated lid, dark transparent sides and a sl
 
 Three 3D-printed mounts let me fit desktop hardware into the rack. Each one exposes a different part of the device.
 
-- **Beryl AX** — The cutout frames the connector side. I can unplug a cable without reaching behind the rack.
-- **UGREEN 35372EU** — The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
+- **Beryl AX** — I selected the 10-inch version with a retaining screw from [madmaxx890’s rack mount](https://www.printables.com/model/1177033-glinet-beryl-ax-6-inch-or-10-inch-rack-mount/files) (`glinet-beryl-ax-10i-rm_with_secure_screw.stl`). The cutout frames the connector side. I can unplug a cable without reaching behind the rack.
+- **UGREEN 35372EU** — [LabRax CM742 mount](https://makerworld.com/en/models/2533145-labrax-ugreen-cm742-switch-mount#profileId-2979233) is the design I considered for this switch. The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
 - **HP Elite Mini 800 G9** — The PC sits horizontally above the shelf. The opening leaves the front grille clear and the USB ports within reach.
 
 ## Compute

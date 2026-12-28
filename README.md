@@ -15,7 +15,7 @@ I run my media library, personal tools and development services in a DeskPi 8U r
 | Rack | DeskPi 8U | Vented top, side panels, two handles and a lower shelf |
 | Compute | HP Elite Mini 800 G9 | Core i5-12500T, 32 GB DDR5, 1 TB NVMe |
 | Storage | UGREEN DXP2800 | Intel N100, 8 GB RAM, two mirrored 10 TB drives |
-| Networking | GL.iNet Beryl AX, UGREEN 35372EU, TP-Link Deco S7 | 8-port switch, 8-port RJ45 panel and Wi-Fi |
+| Networking | GL.iNet Beryl AX, UGREEN 35372EU, TP-Link Deco S7 | 8 PoE ports, 2 uplinks, 8-position patch panel and Wi-Fi |
 | Power | Eaton 5E 1600 G2 | 1600 VA / 900 W, battery backup for the entire lab |
 
 The mini PC gives me fast storage for guests. The NAS has room for media and backup archives. The mirror helps when a drive fails, but it also mirrors mistakes. That’s why I [test restores separately](notes/recovery.md).

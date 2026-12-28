@@ -15,6 +15,17 @@ I wrote an integration that forwards Proxmox notifications to [Pulse](https://gi
 | Acknowledgement is lost | A duplicate delivery is possible |
 | The oldest event keeps failing | Later events may wait behind it |
 
-These are code-level expectations. A useful next experiment would stop a worker immediately after a simulated acknowledgement and count the resulting deliveries after restart. A destination that accepts an idempotency key could use the same event identity to recognize a retry.
+These are observations from reading the integration code. Opening and confirming an alert are separate operations. Each can be retried, so a receiver would need to distinguish the two operations for the same event. I have not verified that the destination supports idempotency keys.
 
-I keep operational payloads private. Even a short notification title can identify a machine or workload.
+## Reproduce a lost acknowledgement
+
+Run `python3 examples/delivery_check.py` from the repository root.
+
+```text
+Plain receiver: 2 attempts, 2 effects
+Idempotent receiver: 2 attempts, 1 effect
+```
+
+The [simulation](../examples/delivery_check.py) queues the same synthetic ID twice. SQLite keeps a single pending row. The receiver records the effect and raises a timeout. The sender reopens the queue and retries the pending event.
+
+The model has one worker and one operation. It deletes acknowledged rows and keeps receiver state in memory. A real receiver would need to persist the ID and the effect atomically for retries to remain safe after a restart. This experiment makes no requests to Proxmox or Pulse.

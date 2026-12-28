@@ -1,21 +1,17 @@
 # Choosing a recovery boundary
 
-The lab has two kinds of capacity. The mini PC gives me fast local storage and a limited RAM budget. The NAS gives me room for larger datasets and backup archives. Keeping archives off the virtualization host lets me work on a replacement guest without needing the original guest disk.
+On a mini PC, sharing a guest saves memory. Before grouping services in Proxmox VE, I ask which ones I can safely roll back together.
 
 ## Isolation
 
-I use Proxmox VE with both KVM virtual machines and LXC containers. Docker handles application packaging inside selected environments. I make the placement decision by asking what I would need to restart or restore together.
+I use a Linux container (LXC) for a small service that can share the host kernel. I give a service its own virtual machine when it needs an independent OS upgrade cycle or a separate whole-machine restore. Each VM costs memory and adds an OS to maintain.
 
-| Workload characteristic | My starting point | Cost to consider |
-| --- | --- | --- |
-| Small Linux service with few dependencies | LXC | Shared host kernel |
-| Independent OS lifecycle or a group of coupled services | VM | Guest memory and OS maintenance |
-| Application with several versioned components | Docker Compose inside a VM | Persistent data needs a recovery plan alongside the images |
+## Synthetic example
 
-For example, restoring a VM can roll back every application in it. If two applications must recover to different points in time, I want independent data exports or separate recovery boundaries. A container image alone cannot recover a database.
+Imagine a shop with a product catalogue and an order ledger. A bad import corrupts the catalogue at noon. Customers keep placing orders until 13:00.
+
+Restoring both databases to 11:55 would erase the later orders. I’d restore the catalogue into a temporary copy, check that the products referenced by those orders still exist, then replace only the damaged catalogue. If the backup tool can only restore whole machines in place, I’d put the ledger in a separate VM.
 
 ## Storage
 
-The NAS uses a two-disk mirror with Btrfs above it. A mirror helps with disk failure. Deleting a file also deletes it from the mirrored view. I therefore treat backup retention and [restore testing](recovery.md) as separate decisions.
-
-Separate hardware still shares household risks. This arrangement alone establishes neither off-site recovery nor continuous availability.
+A disk mirror can keep data available after a drive fails. It also mirrors deletions. I keep older backups and [test what a restore preserves](recovery.md).

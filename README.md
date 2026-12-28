@@ -1,34 +1,29 @@
 # Homelab
 
-I run a small virtualization host and a separate NAS. I use them to explore questions that come up when I operate my own services. Can I recover an application from a backup? What happens to an alert if the monitoring service is offline?
+I use my homelab to test how services recover from failures. These two experiments use synthetic data and the Python standard library. Run them from the repository root with Python 3.9 or later.
 
-**[Start with the recovery experiment](notes/recovery.md)** · [Browse the lab](notes/platform.md) · [Read about event delivery](notes/events.md)
-
-## Experiments and field notes
-
-| Question | What I learned |
-| --- | --- |
-| [Can a restore pass a row count check and still be wrong?](notes/recovery.md) | A single changed value is enough. Try it locally with Python. |
-| [When should a service get its own VM?](notes/platform.md#isolation) | The recovery boundary matters as much as the memory budget. |
-| [What happens if an alert arrives twice?](notes/events.md) | A durable queue can filter identical inputs. Delivery has a separate failure window. |
-| [Will clients use the second DNS resolver?](notes/continuity.md#dns) | A resolver test and a client failover test answer different questions. |
-| [What does a running UPS monitor prove?](notes/continuity.md#power) | Runtime and shutdown behavior need their own tests. |
-
-## Hardware
-
-| Role | Platform | Resources |
-| --- | --- | --- |
-| Compute | HP Elite Mini 800 G9 | Core i5-12500T · 32 GB RAM · 1 TB NVMe |
-| Storage | UGREEN NAS | Intel N100 · 8 GB RAM · 2 × 10 TB HDD |
-| Power | Eaton UPS | Network UPS Tools |
-
-## Try it locally
-
-Run from the repository root with Python 3.9 or later. The example uses the standard library, synthetic orders and in-memory SQLite databases. It needs no network access or credentials.
+## Can a restore pass a row count check and still be wrong?
 
 ```sh
 python3 examples/restore_check.py
+```
+
+Move one cent from one order to another. The row count and grand total still match, yet both orders are wrong.
+
+## What happens when an acknowledgement gets lost?
+
+```sh
+python3 examples/delivery_check.py
+```
+
+The receiver processes an event, but the sender never gets the acknowledgement. On retry, a plain receiver acts twice. A receiver that remembers the event ID acts once.
+
+## Run the tests
+
+```sh
 python3 -m unittest discover -s examples -v
 ```
 
-These notes describe selected engineering decisions. The examples deliberately omit deployment details. [Publication boundaries](SECURITY.md)
+## Notes
+
+[Recovery](notes/recovery.md) · [Event delivery](notes/events.md) · [Service isolation](notes/platform.md) · [DNS and power](notes/continuity.md)

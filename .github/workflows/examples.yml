@@ -1,0 +1,19 @@
+name: Examples
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s examples -v
+      - run: python3 restore_check.py
+        working-directory: examples
+      - run: python3 delivery_check.py
+        working-directory: examples

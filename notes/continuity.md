@@ -1,17 +1,17 @@
-# Testing continuity at the client
+# Continuity checks
 
 ## DNS
 
-I have used two Pi-hole resolvers on separate machines with replicated configuration. Each keeps its own query history. The goal is for clients to retain name resolution when one resolver becomes unavailable.
+**Observed.** When I selected each resolver manually over IPv4 and IPv6, each resolved an allowed name and blocked a test domain. That leaves automatic failover unverified.
 
-A direct query to each resolver checks that both can answer. A simulated outage gave me partial evidence, but client behavior across IPv4 and IPv6 remains a separate question.
+**Proposed test.** On a disposable client with automatic DNS settings, use a local test zone and a fresh name for every lookup. Check normal operation, then make each resolver unreachable in turn. Repeat over IPv4 and IPv6.
 
-For a repeatable lab exercise I would use disposable clients and a local test zone. I would compare a fresh lookup with both resolvers available, then with each resolver unavailable in turn. A new test name per request avoids mistaking a cached answer for successful failover. I would record which resolver answered, the time to first answer and any client-visible error.
+**Pass criteria.** Every lookup must return the expected answer before the application times out, without manual intervention. Record elapsed time and confirm which resolver answered in the query logs.
 
-## Power
+## UPS
 
-I use Network UPS Tools to observe UPS events. Seeing the monitor running tells me little about how long equipment can stay online under load.
+**Documented.** The operating notes describe Network UPS Tools monitoring and a shutdown routine. Battery runtime, physical connections and shutdown under load remain unverified.
 
-My first test would use simulated events in a disposable environment. A recorder would stand in for the shutdown action. I would check that a brief interruption followed by recovery cancels pending work, and that repeated low-battery events do not trigger duplicate actions.
+**Proposed test.** Replay power events in an isolated environment. Replace the shutdown command with a recorder.
 
-That exercise would test the decision logic. Actual battery runtime, physical wiring and successful shutdown under load require separate validation.
+**Pass criteria.** If power returns before the shutdown delay expires, the recorder must stay empty beyond the deadline. Repeated low-battery alerts during a single outage must produce exactly one shutdown request.

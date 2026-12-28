@@ -1,4 +1,4 @@
-# Homelab
+![Homelab — HP Elite Mini and UGREEN NAS](assets/homelab.png)
 
 I run a small lab at home on a mini PC and a NAS. It hosts my media library, the tools I build for MaGo and the services I use to deploy and monitor applications.
 
@@ -33,6 +33,8 @@ A snapshot of what I use, based on my December 2026 inventory.
 ## Projects
 
 ### MaGo Media
+
+![Request a film in Seerr, check European Portuguese subtitles and watch in Jellyfin. A manual refresh may be needed.](assets/media.png)
 
 I wanted one place to request a film, find it in the library and watch it with European Portuguese subtitles. I use Seerr and Jellyfin for the parts people interact with. My MaGo services handle catalogue browsing, reading, media alerts and subtitle processing.
 

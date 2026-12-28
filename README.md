@@ -1,4 +1,4 @@
-# Somat’s homelab
+# HomeLAB
 
 I wanted one place for my family’s photos. A colleague was building a homelab, so I started looking into it too. Today a mini PC and a NAS share a 10-inch rack that also runs my media library and the tools I build for MaGo.
 

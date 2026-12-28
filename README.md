@@ -1,29 +1,70 @@
 # Homelab
 
-I use my homelab to test how services recover from failures. These two experiments use synthetic data and the Python standard library. Run them from the repository root with Python 3.9 or later.
+I run a small lab at home on a mini PC and a NAS. It hosts my media library, the tools I build for MaGo and the services I use to deploy and monitor applications.
 
-## Can a restore pass a row count check and still be wrong?
+[Hardware](#hardware) · [Services](#services) · [Projects](#projects) · [Ideas](#ideas) · [Experiments](#experiments)
 
-```sh
-python3 examples/restore_check.py
-```
+## Hardware
 
-Move one cent from one order to another. The row count and grand total still match, yet both orders are wrong.
+| Use | Equipment | Details |
+| --- | --- | --- |
+| Compute | HP Elite Mini 800 G9 | Core i5-12500T, 32 GB DDR5, 1 TB NVMe |
+| Storage | UGREEN DXP2800 | Intel N100, 8 GB RAM, two mirrored 10 TB drives |
+| Networking | GL.iNet Beryl AX, UGREEN switch, TP-Link Deco S7 | Routing, Ethernet and Wi-Fi |
+| Power | Eaton 5E 1600 G2 | UPS monitoring with Network UPS Tools |
 
-## What happens when an acknowledgement gets lost?
+The mini PC gives me fast storage for guests. The NAS has room for media and backup archives. The mirror helps when a drive fails, but it also mirrors mistakes. That’s why I [test restores separately](notes/recovery.md).
 
-```sh
-python3 examples/delivery_check.py
-```
+## Services
 
-The receiver processes an event, but the sender never gets the acknowledgement. On retry, a plain receiver acts twice. A receiver that remembers the event ID acts once.
+A snapshot of what I use, based on my December 2026 inventory.
 
-## Run the tests
+| Area | What I use |
+| --- | --- |
+| Hosting | Proxmox VE for VMs and Linux containers, Docker for packaging and Coolify for deployments |
+| Storage | UGOS Pro and Btrfs, with SMB and NFS for file sharing |
+| Networking | Pi-hole for DNS filtering and Tailscale for remote access |
+| Monitoring | Pulse for infrastructure metrics and logs, Uptime Kuma for availability checks |
+| Media | Jellyfin for playback, Seerr for requests and Bazarr for subtitles |
+| Library management | Sonarr, Radarr, Prowlarr and qBittorrent |
 
-```sh
-python3 -m unittest discover -s examples -v
-```
+[How I decide what shares a VM](notes/platform.md) · [DNS and power checks](notes/continuity.md)
 
-## Notes
+## Projects
 
-[Recovery](notes/recovery.md) · [Event delivery](notes/events.md) · [Service isolation](notes/platform.md) · [DNS and power](notes/continuity.md)
+### MaGo Media
+
+I wanted one place to request a film, find it in the library and watch it with European Portuguese subtitles. I use Seerr and Jellyfin for the parts people interact with. My MaGo services handle catalogue browsing, reading, media alerts and subtitle processing.
+
+One detail I care about is what happens when a new copy becomes available. A file can be an upgrade in quality and still lose the subtitles I want. [More about the media workflow](notes/projects.md#media-and-subtitles).
+
+### Proxmox notifications
+
+I wrote an integration that forwards Proxmox events to Pulse. It stores pending work in SQLite so an interruption doesn’t immediately lose an alert. The tricky part is deciding when a delivery is complete. [How retries can duplicate an alert](notes/events.md).
+
+### DNS automation
+
+I use Pi-hole for filtering and synchronize settings across resolvers. Matching settings are only part of the job. I also want to know whether a device can keep looking up names when a resolver stops answering. [What I’ve checked so far](notes/continuity.md#dns).
+
+## Ideas
+
+These are projects I’m considering. None of them is part of the inventory above.
+
+- **Notification bridge** — Extract the integration into a standalone tool with a replaceable destination and a retry policy.
+- **Proxmox Backup Server** — Compare storage use and restore time against full guest archives.
+- **Paperless-ngx** — Try document search and tagging on a set of synthetic invoices.
+- **Immich** — Test a photo library with sample images and restore the albums on a fresh instance.
+- **Home Assistant** — Explore how to surface power events without depending on an external service.
+
+## Experiments
+
+Both examples run offline with Python 3.9 or later and synthetic data.
+
+| Question | Run from the repository root |
+| --- | --- |
+| [Can two wrong orders add up to the right total?](notes/recovery.md) | `python3 examples/restore_check.py` |
+| [Can one queued event trigger two actions?](notes/events.md) | `python3 examples/delivery_check.py` |
+
+Run all tests with `python3 -m unittest discover -s examples -v`.
+
+[What I keep private](SECURITY.md)

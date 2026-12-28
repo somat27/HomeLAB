@@ -25,13 +25,14 @@ The frame has two top handles, a perforated lid, dark transparent sides and a sl
 Three 3D-printed mounts let me fit desktop hardware into the rack. Each one exposes a different part of the device.
 
 - **Beryl AX** — I selected the 10-inch version with a retaining screw from [madmaxx890’s rack mount](https://www.printables.com/model/1177033-glinet-beryl-ax-6-inch-or-10-inch-rack-mount/files) (`glinet-beryl-ax-10i-rm_with_secure_screw.stl`). The cutout frames the connector side. I can unplug a cable without reaching behind the rack.
-- **UGREEN 35372EU** — [LabRax CM742 mount](https://makerworld.com/en/models/2533145-labrax-ugreen-cm742-switch-mount#profileId-2979233) is the design I considered for this switch. The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
+- **UGREEN 35372EU** — [LabRax CM742 mount](https://makerworld.com/en/models/2533145-labrax-ugreen-cm742-switch-mount#profileId-2979233) is the design used for this switch. The switch sits directly below the patch panel, keeping the patch leads short. The trade-off is that some LEDs are hard to see from above.
 - **HP Elite Mini 800 G9** — The PC sits horizontally above the shelf. The opening leaves the front grille clear and the USB ports within reach.
 
-The fourth printed part is the patch panel. Its eight openings hold separate RJ45 couplers. The parts I bought match the visible layout.
+The fourth printed part is the patch panel. Its eight openings hold separate RJ45 couplers. I fitted deleyCON couplers and used short DIGITUS patch leads.
 
 | Part | Specification |
 | --- | --- |
+| DIGITUS 10-inch shelf | Supports the Deco and NAS side by side |
 | [deleyCON keystones](https://www.amazon.es/dp/B07NHYL6ML) | Eight shielded Cat 6A female-to-female RJ45 couplers |
 | [DIGITUS patch leads](https://www.amazon.es/dp/B0785KQBH3) | White Cat 6 S/FTP, 25 cm, pack of ten |
 
@@ -55,6 +56,8 @@ The NAS runs Btrfs on a two-disk RAID 1 mirror. Both members were active when I 
 The mirror can keep a copy of the data available after one disk fails. It also reproduces accidental changes. I keep backup archives and test recovery separately. [A restore that passes two checks and still contains wrong values](recovery.md).
 
 ## Power
+
+![The Eaton UPS covers the network, compute host and NAS.](../assets/power.png)
 
 The Eaton protects the entire homelab, including the network equipment, compute host and NAS. Keeping the switch and router on battery power means the network can stay up while the machines shut down.
 

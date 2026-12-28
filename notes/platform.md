@@ -4,6 +4,8 @@ On a mini PC, sharing a guest saves memory. Before grouping services in Proxmox 
 
 ## Isolation
 
+![Proxmox manages virtual machines, containers and guest backups.](../assets/guests.png)
+
 I use a Linux container (LXC) for a small service that can share the host kernel. I give a service its own virtual machine when it needs an independent OS upgrade cycle or a separate whole-machine restore. Each VM costs memory and adds an OS to maintain.
 
 ## Synthetic example

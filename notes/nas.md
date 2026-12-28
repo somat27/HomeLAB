@@ -2,13 +2,17 @@
 
 [Homelab](../README.md) / [Hardware](rack.md#storage) / [Media](projects.md)
 
+![Photo originals, recovery archives and media share a mirrored NAS.](../assets/storage.png)
+
 My UGREEN DXP2800 holds three very different kinds of data. A family photo is an original. A Proxmox archive is a recovery copy. A Jellyfin thumbnail can be generated again. That distinction matters more to me than the size of each folder.
 
 ## Photos from my phone
 
-I use the UGREEN mobile app on my phone and UGOS Photos on the NAS. Photos indexes a shared folder and presents the library independently of the underlying file browser. I can browse by folder, organise personal or shared albums and review similar or duplicate images.
+![Manual uploads from the UGREEN phone app reach a shared folder indexed by UGOS Photos.](../assets/photos.png)
 
-I checked the library and its folder settings without opening individual photos. A photo appearing in the library tells me the NAS can index it. It doesn't tell me whether every original has arrived, whether uploads run automatically or whether a second independent copy exists.
+I manually upload photos using the UGREEN app on my phone. Photos indexes a shared folder and presents the library independently of the underlying file browser. I can browse by folder, organise personal or shared albums and review similar or duplicate images.
+
+I also recovered family photos from old drives and other media. That was a way to bring older originals into the collection. [Restoring the current library](protection.md) is a separate exercise, especially if I want the albums back too.
 
 ## Proxmox backups
 

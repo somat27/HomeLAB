@@ -4,6 +4,8 @@ I wrote an integration that forwards Proxmox notifications to [Pulse](https://gi
 
 ## One event, two failure windows
 
+![Events pass through a persistent queue before reaching Pulse.](../assets/alerts.png)
+
 **At intake**, the receiver normalizes the event and serializes it with stable key ordering. A unique identity in SQLite prevents identical payloads from creating two queue entries. A new timestamp changes that identity, so repeated reports of the same incident can still produce distinct entries.
 
 **At delivery**, the worker processes pending entries in order and records progress after acknowledgement. If the receiver accepts a request and the worker stops before saving that acknowledgement, the worker may send it again.

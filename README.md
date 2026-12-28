@@ -1,10 +1,10 @@
 # Somat’s homelab
 
-I run my media library, personal tools and development services in a DeskPi RackMate T1 (8U). The router, switch and mini PC sit in [3D-printed mounts](notes/rack.md#3d-printed-mounts). The patch panel is printed too. A Wi-Fi unit and a two-bay NAS share the bottom shelf, with the UPS beside the rack.
+I wanted one place for my family’s photos. A colleague was building a homelab, so I started looking into it too. Today a mini PC and a NAS share a 10-inch rack that also runs my media library and the tools I build for MaGo.
 
 ![DeskPi 8U front view with router, patch panel, switch, mini PC, Deco and NAS. The Eaton UPS stands to the left.](assets/homelab.png)
 
-[Hardware](#hardware) · [NAS](#nas) · [Services](#services) · [Projects](#projects) · [History](#history) · [Ideas](#ideas) · [Experiments](#experiments)
+[Build log](notes/build.md) · [Diagrams](notes/diagrams.md) · [Design decisions](notes/decisions.md) · [Engineering notes](notes/stories.md) · [History](#history)
 
 ## Hardware
 
@@ -22,9 +22,9 @@ The mini PC gives me fast storage for guests. The NAS has room for media and bac
 
 ## NAS
 
-I use the UGREEN app on my phone and **UGOS Photos** to browse my photo library. The same NAS stores Proxmox recovery archives and runs **MaGo Media**, the services around Jellyfin.
+I recovered family photos from old drives and other media. I now upload photos manually from my phone using the UGREEN app and organise them in **UGOS Photos**. The same NAS stores Proxmox recovery archives and runs **MaGo Media**, the services around Jellyfin.
 
-[Photos and albums](notes/nas.md#photos-from-my-phone) · [Host, VM and container backups](notes/nas.md#proxmox-backups) · [Media and metadata](notes/nas.md#mago-media)
+[Photos and albums](notes/nas.md#photos-from-my-phone) · [What I can recover](notes/protection.md) · [Media and metadata](notes/nas.md#mago-media)
 
 ## Services
 

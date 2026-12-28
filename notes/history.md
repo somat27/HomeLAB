@@ -4,7 +4,7 @@
 
 ![December 2025 to December 2026, from ordering a switch to testing an isolated restore.](../assets/history.png)
 
-The earliest order I could tie to this build is from December 2025. I don't know when I first started experimenting at home. These are milestones I could date from orders, system records and test notes.
+The earliest order I could tie to this build is from December 2025. The idea started with a family photo library and a colleague building a lab of his own. These are milestones I could date from orders, system records and test notes.
 
 | Month | What changed | Evidence |
 | --- | --- | --- |

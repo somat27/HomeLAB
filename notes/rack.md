@@ -1,0 +1,56 @@
+# Inside the DeskPi 8U
+
+[Homelab](../README.md) / Hardware · December 2026
+
+![Rack elevation. Four upper rows sit above a shared shelf. The UPS stands separately on the left.](../assets/homelab.png)
+
+## From the top down
+
+I count rack units from the bottom. The drawing follows the front of the rack and leaves out cable destinations. The lower four units form one open space.
+
+| Position | Equipment | What the front panel gives me |
+| --- | --- | --- |
+| U8 | GL.iNet Beryl AX (GL-MT3000) | The recessed mount faces the connectors forward. I can reach power, both Ethernet sockets and USB without removing the router. |
+| U7 | Eight-position RJ45 patch panel | A row of individual couplers keeps the longer cable runs behind the panel. |
+| U6 | UGREEN eight-port Ethernet switch | The sockets and link lights face forward, directly below the patch panel. |
+| U5 | HP Elite Mini 800 G9 | The horizontal mount leaves the front vents and USB ports accessible. |
+| U4–U1, left | TP-Link Deco S7 | The cylindrical Wi-Fi unit stands upright with its top grille exposed. |
+| U4–U1, right | UGREEN DXP2800 | Both drive trays face forward. The NAS can stay on the shelf when a tray needs attention. |
+| Beside the rack | Eaton 5E 1600 G2 | The power button, indicator and USB connection are accessible from the front. |
+
+The frame has two top handles, a perforated lid, dark transparent sides and a slotted bottom shelf. Short white patch leads loop across the front. The loops make individual leads easy to reach but cover some link lights and part of the mini PC. The drawing removes them so the equipment stays visible.
+
+## Compute
+
+| Component | HP Elite Mini 800 G9 | UGREEN DXP2800 |
+| --- | --- | --- |
+| Operating environment | Proxmox VE | UGOS Pro |
+| Processor | Intel Core i5-12500T, 6 cores / 12 threads | Intel N100, 4 logical CPUs |
+| Memory | 32 GB DDR5 | 8 GB |
+| Integrated graphics | Intel UHD Graphics 770 | Intel UHD Graphics |
+| Ethernet controller | Intel I219-LM | Intel I226-V |
+| Main storage | Kioxia KBG40ZNV1T02 NVMe, 1 TB class | Two ST10000VN000-3AK101 hard drives, 10 TB each |
+
+I use the mini PC for virtual machines and Linux containers. The choice of guest matters when I need to undo a change. [How I choose a recovery boundary](platform.md).
+
+## Storage
+
+The NAS runs Btrfs on a two-disk RAID 1 mirror. Both members were active when I checked. The two drives provide 20 TB of raw capacity. Mirroring leaves about 10 TB before overhead, or roughly 9.1 TiB. That figure describes capacity, not free space.
+
+The mirror can keep a copy of the data available after one disk fails. It also reproduces accidental changes. I keep backup archives and test recovery separately. [A restore that passes two checks and still contains wrong values](recovery.md).
+
+## Power
+
+The Eaton 5E 1600 G2 reports a rating of **1600 VA / 900 W** and a lead-acid battery. Network UPS Tools reads it over USB using the `usbhid-ups` driver. The two ratings describe apparent and real power. Neither tells me how many minutes I have during an outage.
+
+I keep three questions separate when reviewing a power event.
+
+1. Did the monitor report the transition to battery and the return to mains power?
+2. Did the shutdown logic cancel pending work after a short interruption?
+3. Under a sustained outage, did the protected equipment finish shutting down before the battery ran out?
+
+USB monitoring was available at the time of the inventory. I have not measured runtime under load or verified a full shutdown in this review. [Proposed continuity checks](continuity.md#ups).
+
+## How I checked the inventory
+
+The physical layout comes from front, side and rear photographs. I checked CPU, memory, storage models and controllers against read-only hardware reports. RAID membership and the filesystem came from the NAS. The UPS ratings came from its USB telemetry. The photographs, device identifiers, cable labels and port assignments stay private.

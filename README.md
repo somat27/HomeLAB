@@ -2,9 +2,9 @@
 
 I wanted one place for my family’s photos. A colleague was building a homelab, so I started looking into it too. Today a mini PC and a NAS share a 10-inch rack that also runs my media library and the tools I build for MaGo.
 
-![DeskPi 8U front view with router, patch panel, switch, mini PC, Deco and NAS. The Eaton UPS stands to the left.](assets/homelab.png)
+![DeskPi 8U isometric view with router, patch panel, switch, mini PC, Deco and NAS. The Eaton UPS stands to the left.](assets/isometric.png)
 
-[Build log](notes/build.md) · [Diagrams](notes/diagrams.md) · [Design decisions](notes/decisions.md) · [Engineering notes](notes/stories.md) · [History](#history)
+[Run the experiments](#experiments) · [Test results](https://github.com/somat27/HomeLAB/actions/workflows/examples.yml) · [Build log](notes/build.md) · [Diagrams](notes/diagrams.md) · [Design decisions](notes/decisions.md) · [Engineering notes](notes/stories.md) · [History](#history)
 
 ## Hardware
 
@@ -43,6 +43,14 @@ A snapshot of what I use, based on my December 2026 inventory.
 
 ## Projects
 
+I built three standalone tools to explore problems I ran into at home. Try them with synthetic data. The demos run locally, independently of my lab.
+
+| Tool | What to try |
+| --- | --- |
+| [Proxmox Notification Bridge](https://github.com/somat27/proxmox-notification-bridge) | Stop a worker after delivery and check whether a retry duplicates the effect. |
+| [Subtitle Worker](https://github.com/somat27/subtitle-worker) | Change the source during processing or put an edited subtitle in the output path. |
+| [Backup Verifier](https://github.com/somat27/backup-verifier) | Compare a restored SQLite database with a reference, even when row counts match. |
+
 ### MaGo Media
 
 MaGo Media is the system I run around Jellyfin. Seerr handles requests, Radarr and Sonarr manage the library, and Jellyfin serves the result. My own code handles the awkward parts, like what to do when a film arrives without Portuguese subtitles.
@@ -69,7 +77,6 @@ I use Pi-hole for filtering and synchronize settings across resolvers. Matching 
 
 These are projects I’m considering. None of them is part of the inventory above.
 
-- **Notification bridge** — Extract the integration into a standalone tool with a replaceable destination and a retry policy.
 - **Proxmox Backup Server** — Compare storage use and restore time against full guest archives.
 - **Paperless-ngx** — Try document search and tagging on a set of synthetic invoices.
 - **Immich** — Compare album recovery with UGOS Photos using sample images.
@@ -86,4 +93,4 @@ Both examples run offline with Python 3.9 or later and synthetic data.
 
 Run all tests with `python3 -m unittest discover -s examples -v`.
 
-[What I keep private](SECURITY.md)
+[MIT license for the examples](examples/LICENSE) · [What I keep private](SECURITY.md)
